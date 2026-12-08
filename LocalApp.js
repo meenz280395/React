@@ -11,5 +11,5 @@ const parent = React.createElement("div", { id: "parent" }, [
 
 console.log(parent);
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
+const root = ReactDOM.createRoot(document.getElementById("local-root"));
 root.render(parent);

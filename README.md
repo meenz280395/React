@@ -1,1 +1,3 @@
-#React practice
+# React practice
+
+React programming practice project.
