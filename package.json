@@ -1,0 +1,30 @@
+{
+  "name": "react",
+  "version": "1.0.0",
+  "description": "This is React practice project. This project is created by Meenal Sharma. This project is created for learning purpose.",
+  "keywords": [],
+  "homepage": "https://github.com/meenz280395/React#readme",
+  "bugs": {
+    "url": "https://github.com/meenz280395/React/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meenz280395/React.git"
+  },
+  "license": "ISC",
+  "author": "Meenal Sharma",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "browserslist": [
+    "last 2 versions"
+  ]
+}

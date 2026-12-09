@@ -1,3 +1,7 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+
 /**
  * Creating element in responsibility of React
  * but creating a root where this element will be
