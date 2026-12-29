@@ -1,82 +1,136 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-
 /**
- * Creating element in responsibility of React
- * but creating a root where this element will be
- * rendered is responsibility of the ReactDOM.
+ * Header
+ * - Logo
+ * - Nav Items
+ * - Cart
+ *
+ * Body
+ * - Search bar
+ * - Restaurant Container
+ *   - Restaurant Card
+ *    - Image
+ *    - Name
+ *    - Cusines
+ *    - Rating
+ *    - Delivery Time
+ *
+ * Footer
+ * - Copyright
+ * - Links
+ * - Address
+ * - Contact
  */
-const heading = React.createElement(
-  "h1",
-  { id: "heading", xyx: "abc" },
-  "Hello world from React"
-);
-console.log(heading); //this will create a Javascript object, ie: heading is an object
 
+const styleCard = {
+  backgroundColor: "#f0f0f0",
+};
+
+const restaurantList = [
+  {
+    restaurantName: "Udupi Kitchen",
+    cuisines: "South Indian, North Indian",
+    rating: "4.2",
+    deliveryTime: "30 mins",
+    costForTwo: "₹400 for two",
+    image: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/937321279e9eb879b304ffe1ec3f60b1"
+  },
+  {
+    restaurantName: "Biryani Blues",
+    cuisines: "Biryani, Tandoor",
+    rating: "4.0",
+    deliveryTime: "40 mins",
+    costForTwo: "₹500 for two",
+    image: "https://static.vecteezy.com/system/resources/previews/066/821/320/non_2x/indian-style-chicken-biryani-served-on-a-restaurant-plate-free-photo.jpg"
+  },
+  {
+    restaurantName: "Pizza Hut",
+    cuisines: "Italian, Fast Food",
+    rating: "4.5",
+    deliveryTime: "25 mins",
+    costForTwo: "₹600 for two",
+    image: "https://api.pizzahut.io/v1/content/en-in/in-1/images/pizza/veggie-supreme.4bbddf98eccea9929192db1494ba3678.1.jpg"
+  }
+]
+
+
+const RestaurantCard = (props) => {
+  const { restaurantData } = props;
+  return (
+    <div className="restaurant-card" style={styleCard}>
+      <img
+        className="restaurant-logo"
+        alt="restaurant-logo"
+        src={restaurantData.image}
+      />
+      <h3>{restaurantData.restaurantName}</h3>
+      <h4>{restaurantData.cuisines}</h4>
+      <h4>{restaurantData.rating} Stars</h4>
+      <h4>{restaurantData.deliveryTime}</h4>
+      <h4>{restaurantData.costForTwo}</h4>
+    </div>
+  );
+};
+
+const Header = () => {
+  return (
+    <div className="header">
+      {/* Logo */}
+      <div className="logo-container">
+        <img
+          className="logo"
+          src="https://t3.ftcdn.net/jpg/08/29/90/88/360_F_829908823_kYsRKdQcIaYEAhHRAZTIXuSKvuVPif8w.jpg"
+          alt="logo"
+        />
+      </div>
+      {/* Nav Items */}
+      <div className="nav-items">
+        <ul>
+          <li>Home</li>
+          <li>About</li>
+          <li>Contact Us</li>
+          <li>Cart</li>
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+const Body = () => {
+  return (
+    <div className="body">
+      {/* Search bar */}
+      <div className="search">Search...</div>
+      {/* Restaurant Container */}
+      <div className="restaurant-container">
+        {/* Restaurant Card  */}
+        <RestaurantCard
+          restaurantData = {restaurantList[0]}
+        />
+        <RestaurantCard
+          restaurantData = {restaurantList[1]}
+        />
+        <RestaurantCard
+          restaurantData = {restaurantList[2]}
+        />
+      </div>
+    </div>
+  );
+};
+
+
+const AppLayout = () => {
+  return (
+    <div className="app">
+      {/* Header */}
+      <Header />
+      {/* Body */}
+      <Body />
+    </div>
+  );
+};
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
-root.render(heading);
-//this method will be responsible to take the object, convert it into h1 tag and put it up in the browser.
-
-//Nested HTMLs
-/**
- *  <div id="parent">
-      <div id="child">
-        <h1>I'm in an H1 tag</h1>
-      </div>
-    </div>
-*/
-const nestedHTML = React.createElement(
-  "div",
-  { id: "parent" },
-  React.createElement(
-    "div",
-    { id: "child" },
-    React.createElement("h1", {}, "I'm an H1 tag")
-  )
-);
-
-const root2 = ReactDOM.createRoot(document.getElementById("root2"));
-
-root2.render(nestedHTML);
-
-/**
- *  <div id="parent">
-      <div id="child">
-        <h1>I'm in an H1 tag</h1>
-        <h3>I'm in an H3 tag</h3>
-      </div>
-    </div>
-*/
-
-const root3 = ReactDOM.createRoot(document.getElementById("root3"));
-
-const nestedSiblingHTML = React.createElement("div", { id: "parent" }, [
-  React.createElement("div", { id: "child" }, [
-    React.createElement("h1", {}, "I'm an H1 tag"),
-    React.createElement("h3", {}, "I'm an H3 tag"),
-  ]),
-  React.createElement("div", { id: "child2" }, [
-    React.createElement("h1", {}, "I'm an H1 tag"),
-    React.createElement("h3", {}, "I'm an H3 tag"),
-  ]),
-]);
-
-root3.render(nestedSiblingHTML);
-
-const localParent = React.createElement("div", { id: "parent" }, [
-  React.createElement("div", { id: "child" }, [
-    React.createElement("h1", { id: "heading" }, "I am a heading"),
-    React.createElement("h2", { id: "subheading" }, "I am a subheading"),
-  ]),
-  React.createElement("div", { id: "child2" }, [
-    React.createElement("h1", { id: "heading2" }, "I am a heading2"),
-    React.createElement("h2", { id: "subheading2" }, "I am a subheading2"),
-  ]),
-]);
-
-console.log(localParent);
-
-const localRoot = ReactDOM.createRoot(document.getElementById("local-root"));
-localRoot.render(localParent);
+root.render(<AppLayout />);
