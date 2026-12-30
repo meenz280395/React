@@ -1,8 +1,9 @@
-# React practice
+# Food ordering React app
 
-React programming practice project.
+Creating food ordering app using react.
 
 # Parcel
+
 - Dev build
 - Local Server
 - HMR = Hot Module Replacement
@@ -14,6 +15,32 @@ React programming practice project.
 - code spliting
 - differential bundling - support older browsers
 - diagnostics
-- better error handling 
+- better error handling
 - tree shaking - remove unused code
 - different dev and production bundles
+
+# Component structure
+
+Header
+
+- Logo
+- Nav Items
+- Cart
+
+Body
+
+- Search bar
+- Restaurant Container
+  - Restaurant Card
+  - Image
+  - Name
+  - Cusines
+  - Rating
+  - Delivery Time
+
+Footer
+
+- Copyright
+- Links
+- Address
+- Contact

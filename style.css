@@ -28,9 +28,10 @@
 
 .restaurant-card {
    width:200px;
-   height: 400px;
+   height: auto;
    padding: 5px;
    margin: 5px;
+   background-color: #f0f0f0;
 }
 
 .search {
@@ -45,4 +46,9 @@
 .restaurant-container {
   display: flex;
   flex-wrap: wrap;
+}
+
+.filter {
+  margin: 10px;
+  cursor: pointer;
 }
